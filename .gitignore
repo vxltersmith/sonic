@@ -1,0 +1,110 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.tar.gz
+sonic
+build/sonic
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.txt
+coverage.html
+
+# Go workspace file
+go.work
+go.work.sum
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build artifacts
+/bin/
+/dist/
+pkg/
+*.o
+*.a
+
+# ONNX models and binaries
+models/
+*.onnx
+*.pb
+assets/
+
+# Generated files
+*.pb.go
+*.pb.txt
+gen/
+embed/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Coverage data
+*.prof
+*.profraw
+
+# CMake build directories
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+config
+
+# Vendor directory (we use Godeps or standard tools)
+vendor/
+
+# Documentation build
+docs/_build/
+docs/.doctrees/
+docs/.vite/
+
+# YAML/yaml specific
+*.yaml.asc
+*.yaml.sig
+envoy.yaml
+envoy.yaml.bak
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Environment
+.env
+.env.local
+.env.*.local
+*.env
+
+# Secrets
+secrets/
+credentials.json
+key.pem
+cert.pem
+
+# OS specific
+Thumbs.db
+.DS_Store
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+README.md
