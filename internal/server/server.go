@@ -1,11 +1,8 @@
 package server
 
 import (
-	"context"
-	"encoding/json"
 	"errors" // Added missing import
 	"fmt"
-	"io"
 	"net"
 	"net/http"
 	"time"
@@ -17,6 +14,7 @@ var (
 )
 
 // ... (Config and Service structs remain the same)
+//
 
 func (s *Service) Serve() error {
 	mux := http.NewServeMux()
@@ -28,8 +26,8 @@ func (s *Service) Serve() error {
 	s.server = &http.Server{
 		Addr:         fmt.Sprintf("%s:%d", s.config.BindAddr, s.config.Port),
 		Handler:      mux,
-		ReadTimeout:  1 * time.Hour,  // Long lived for streams
-		WriteTimeout: 1 * time.Hour, 
+		ReadTimeout:  1 * time.Hour, // Long lived for streams
+		WriteTimeout: 1 * time.Hour,
 	}
 
 	listener, err := net.Listen("tcp", s.server.Addr)
@@ -79,9 +77,9 @@ func (s *Service) streamHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-// NOTE: PackModel and RunModel should probably take arguments 
+// NOTE: PackModel and RunModel should probably take arguments
 // passed from main.go rather than parsing flags again.
 func (s *Service) PackModel(name string, output string, files []string) error {
-    fmt.Printf("📦 Packaging %d files into bundle: %s\n", len(files), output)
-    return nil
+	fmt.Printf("📦 Packaging %d files into bundle: %s\n", len(files), output)
+	return nil
 }

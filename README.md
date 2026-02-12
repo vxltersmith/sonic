@@ -60,11 +60,13 @@ See [AGENTS.md](AGENTS.md) for detailed agent guidelines.
 ## Building from Source
 
 ### Prerequisites
-
-- Go 1.21+ (for Go backend)
-- CMake (for C++ extensions)
-- CUDA (for NVIDIA GPU support)
-- Apple Xcode (for Silicon support)
+Component	Requirement	Target Platform
+Go	1.21+	All (Backend & CLI)
+CMake	3.22+	All (Native Extensions)
+ROCm	6.0+	AMD GPU (7900XT / RDNA3)
+CUDA	11.8+	NVIDIA GPU
+Xcode	15.0+	Apple Silicon (CoreML/Metal)
+GCC/Clang	Latest	Linux/Universal (CPU Fallback)
 
 ### Build Commands
 
