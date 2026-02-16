@@ -1,0 +1,14 @@
+name: sonic-c-egg
+version: 1.0.0
+description: Sonic C Runtime Package
+package_type: "cross-platform"
+platforms:
+  - linux/amd64
+  - darwin/arm64
+  - windows/amd64
+build:
+  go: true
+  cross_compile: true
+include:
+  - models/
+  - assets/

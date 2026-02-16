@@ -33,3 +33,16 @@ func (b *AudioBus) Pop() []float32 {
 	b.buffer = b.buffer[:0]
 	return data
 }
+
+func (b *AudioBus) Process(data []byte, sampleRate int) (*AudioData, error) {
+	if len(data) == 0 {
+		return nil, ErrAudioInputEmpty
+	}
+
+	return &AudioData{
+		SampleRate: sampleRate,
+		Channels:   1,
+		BitDepth:   16,
+		Data:       data,
+	}, nil
+}

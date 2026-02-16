@@ -1,0 +1,27 @@
+spec_version: "1.0"
+metadata:
+  id: "sherpa-onnx"
+  version: "1.0.0"
+  engine: "sherpa-onnx"
+  provenance: "Test model for Sonic"
+pipeline:
+  type: "asr"
+  sample_rate: 16000
+  channels: 1
+  bit_depth: 16
+  config:
+    silence_threshold_ms: 10.0
+    max_buffer_ms: 2000.0
+    enabled_features:
+      - "silence_detection"
+      - "noise_reduction"
+runtime:
+  memory_limit: "1GB"
+  threads: 4
+  compute_units:
+    - "cpu"
+assets:
+  model.yaml: "models/model.yaml"
+  encoder.bin: "models/encoder.bin"
+  decoder.bin: "models/decoder.bin"
+  graph.bin: "models/graph.bin"

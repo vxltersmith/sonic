@@ -1,0 +1,11 @@
+name: sonic-go-egg
+version: 1.0.0
+description: Sonic Go Runtime Package
+main: ./cmd/sonic/main.go
+dependencies:
+  - github.com/sonic-ai/sonic
+build:
+  go: true
+include:
+  - models/
+  - sonic.yaml

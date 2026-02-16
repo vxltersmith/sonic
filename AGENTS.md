@@ -67,12 +67,20 @@ Exported types and functions must start with capital letters. No blank imports.
 ## CLI Interface
 
 ```bash
-sonic serve          # Start the API server
-sonic run <model>    # Run a specific model
-sonic list          # List available models
-sonic pack          # Package models into .sonic file
-sonic version       # Show version info
-sonic help          # Show help
+sonic serve [options]           # Start the API server
+sonic list [options]            # List available models in sonicfile
+sonic pack [options] <output>   # Package models into .sonic file
+sonic status [options]          # Check Sonic daemon status
+sonic version                   # Show version info
+sonic help                      # Show help
+
+Options:
+  --config string   Path to sonicfile config (default: "sonic.yaml")
+  --model string    Model to load from sonicfile
+  --port int        Port number for server (default: 8080)
+  --host string     Bind address (default: "127.0.0.1")
+  --verbose / -v    Enable verbose output
+  --debug           Enable debug logging
 ```
 
 ## Development Workflow

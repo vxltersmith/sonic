@@ -1,5 +1,3 @@
-// Package audio provides audio processing capabilities for Sonic.
-// It handles audio buffers, resampling, and VAD (voice activity detection).
 package audio
 
 import (
@@ -9,8 +7,8 @@ import (
 
 var (
 	ErrInvalidSampleRate = errors.New("invalid sample rate")
-	ErrInvalidBufferSize = errors.New("invalid buffer size")
 	ErrAudioInputEmpty   = errors.New("audio input is empty")
+	ErrInvalidBufferSize = errors.New("invalid buffer size")
 )
 
 // AudioParams defines audio processing parameters

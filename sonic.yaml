@@ -1,0 +1,40 @@
+spec_version: "1.0"
+metadata:
+  id: "conformer-ru-8q"
+  version: "1.0.0"
+  engine: "sherpa-onnx"
+  provenance: "Simple test model for Sonic"
+pipeline:
+  type: "asr"
+  sample_rate: 16000
+  channels: 1
+  bit_depth: 16
+  config:
+    silence_threshold_ms: 10.0
+    max_buffer_ms: 2000.0
+    enabled_features:
+      - "silence_detection"
+run_config:
+  model_file: "model.bin"
+resources:
+  encoder: "encoder.bin"
+  decoder: "decoder.bin"
+  tokens: "tokens.int"
+  graph: "graph.bin"
+  silence_vad: "silence_vad.onnx"
+runtime:
+  memory_limit: "1GB"
+  threads: 4
+  storage_limit: "2GB"
+  cache_dir: "./cache"
+  provider: "cpu"
+  compute_units:
+    - "cpu"
+    - "cpu"
+assets:
+  model.bin: "models/model.bin"
+  encoder.bin: "models/encoder.bin"
+  decoder.bin: "models/decoder.bin"
+  tokens.int: "models/tokens.int"
+  graph.bin: "models/graph.bin"
+  silence_vad.onnx: "models/silence_vad.onnx"
