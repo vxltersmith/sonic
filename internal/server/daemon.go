@@ -57,10 +57,10 @@ type DaemonConfig struct {
 
 func NewDaemon(config *DaemonConfig, engine *inference.SherpaEngine, bus *audio.AudioBus) *Daemon {
 	return &Daemon{
-		config:   config,
-		engine:   engine,
-		bus:      bus,
-		started:  false,
+		config:    config,
+		engine:    engine,
+		bus:       bus,
+		started:   false,
 		startTime: time.Now(),
 	}
 }
@@ -132,10 +132,10 @@ func (d *Daemon) createHttpHandler() http.Handler {
 func (d *Daemon) healthHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
-		"status":  "healthy",
-		"service": "sonic",
-		"timestamp":   time.Now().Unix(),
-		"uptime":     time.Since(d.startTime).String(),
+		"status":    "healthy",
+		"service":   "sonic",
+		"timestamp": time.Now().Unix(),
+		"uptime":    time.Since(d.startTime).String(),
 	})
 }
 
@@ -172,7 +172,7 @@ func (d *Daemon) transcribeHandler(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
-		"text":   text,
+		"text":     text,
 		"language": "en-US",
 	})
 }
@@ -337,9 +337,9 @@ func ServeDaemon(engine *inference.SherpaEngine) error {
 
 	fmt.Println("Sonic Daemon is ready")
 	fmt.Printf("API endpoint: http://%s:%d\n", config.BindAddr, config.Port)
-	fmt.Println("Health check: http://%s:%d/health", config.BindAddr, config.Port)
-	fmt.Println("Transcribe: POST http://%s:%d/transcribe", config.BindAddr, config.Port)
-	fmt.Println("Stream: POST http://%s:%d/transcribe/stream", config.BindAddr, config.Port)
+	fmt.Printf("Health check: http://%s:%d/health\n", config.BindAddr, config.Port)
+	fmt.Printf("Transcribe: POST http://%s:%d/transcribe\n", config.BindAddr, config.Port)
+	fmt.Printf("Stream: POST http://%s:%d/transcribe/stream\n", config.BindAddr, config.Port)
 
 	select {}
 }

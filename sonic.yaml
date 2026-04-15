@@ -17,10 +17,10 @@ pipeline:
 run_config:
   model_file: "model.bin"
 resources:
-  encoder: "encoder.bin"
-  decoder: "decoder.bin"
-  tokens: "tokens.int"
-  graph: "graph.bin"
+  encoder: "encoder.onnx"
+  decoder: "decoder.onnx"
+  tokens: "tokens.txt"
+  graph: "graph.onnx"
   silence_vad: "silence_vad.onnx"
 runtime:
   memory_limit: "1GB"
@@ -32,9 +32,8 @@ runtime:
     - "cpu"
     - "cpu"
 assets:
-  model.bin: "models/model.bin"
-  encoder.bin: "models/encoder.bin"
-  decoder.bin: "models/decoder.bin"
-  tokens.int: "models/tokens.int"
-  graph.bin: "models/graph.bin"
+  encoder.onnx: "models/encoder.onnx"
+  decoder.onnx: "models/decoder.onnx"
+  graph.onnx: "models/graph.onnx"
   silence_vad.onnx: "models/silence_vad.onnx"
+  tokens.txt: "models/tokens.txt"

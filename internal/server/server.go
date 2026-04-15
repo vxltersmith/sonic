@@ -25,8 +25,8 @@ type Config struct {
 }
 
 type Service struct {
-	config  *Config
-	engine  *inference.SherpaEngine
+	config   *Config
+	engine   *inference.SherpaEngine
 	listener net.Listener
 	server   *http.Server
 }
@@ -67,9 +67,9 @@ func (s *Service) Serve() error {
 func (s *Service) healthHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
-		"status":  "healthy",
-		"service": "sonic",
-		"timestamp":   time.Now().Unix(),
+		"status":    "healthy",
+		"service":   "sonic",
+		"timestamp": time.Now().Unix(),
 	})
 }
 
@@ -111,9 +111,9 @@ func (s *Service) transcriptionHandler(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]interface{}{
-		"text":        text,
-		"language":    "en-US",
-		"duration":    0,
+		"text":     text,
+		"language": "en-US",
+		"duration": 0,
 	})
 }
 

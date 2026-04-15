@@ -9,76 +9,76 @@ import (
 )
 
 type AudioData struct {
-	SampleRate int
-	Channels   int
+	SampleRate    int
+	Channels      int
 	BitsPerSample int
-	Data  []float32
+	Data          []float32
 }
 
 type RecognitionResult struct {
-	Text        string
-	Tokens      []string
-	Timestamps  []float32
-	Duration    float32
+	Text       string
+	Tokens     []string
+	Timestamps []float32
+	Duration   float32
 }
 
 type Config struct {
-	SampleRate    int
-	FeatureDim    int
-	EncoderPath   string
-	DecoderPath   string
-	SilenceVad    string
-	JoinerPath    string
-	TokensPath    string
-	ModelPath     string
-	ModelType     string
-	Provider      string
-	NumThreads    int
-	Debug         bool
-	Language      string
+	SampleRate     int
+	FeatureDim     int
+	EncoderPath    string
+	DecoderPath    string
+	SilenceVad     string
+	JoinerPath     string
+	TokensPath     string
+	ModelPath      string
+	ModelType      string
+	Provider       string
+	NumThreads     int
+	Debug          bool
+	Language       string
 	TranscriptTask string
-	TailPaddings  int
-	LMModel       *string
-	LMScale       float32
+	TailPaddings   int
+	LMModel        *string
+	LMScale        float32
 }
 
 var DefaultConfig = &Config{
-	SampleRate:    16000,
-	FeatureDim:    80,
-	ModelType:     "transducer",
-	Provider:      "cpu",
-	NumThreads:    1,
-	TailPaddings:  0,
+	SampleRate:   16000,
+	FeatureDim:   80,
+	ModelType:    "transducer",
+	Provider:     "cpu",
+	NumThreads:   1,
+	TailPaddings: 0,
 }
 
 type ConfigField struct {
-	EncoderPath     string
-	DecoderPath     string
-	JoinerPath      string
-	ModelPath       string
-	TokensPath      string
-	ModelType       string
-	Provider        string
-	LMModel         *string
-	LMScale         float32
-	SampleRate      int
-	FeatureDim      int
-	TranscriptTask  string
-	Language        string
-	TailPaddings    int
+	EncoderPath    string
+	DecoderPath    string
+	JoinerPath     string
+	ModelPath      string
+	TokensPath     string
+	ModelType      string
+	Provider       string
+	LMModel        *string
+	LMScale        float32
+	SampleRate     int
+	FeatureDim     int
+	TranscriptTask string
+	Language       string
+	TailPaddings   int
 }
 
 type Engine struct {
-	recognizer *sherpa.OfflineRecognizer
+	recognizer                                                  *sherpa.OfflineRecognizer
 	encoderPath, decoderPath, joinerPath, modelPath, tokensPath string
-	modelType, provider string
-	lmModel *string
-	lmScale float32
-	sampleRate int
-	featureDim int
-	transcriptTask string
-	language string
-	tailPaddings int
+	modelType, provider                                         string
+	lmModel                                                     *string
+	lmScale                                                     float32
+	sampleRate                                                  int
+	featureDim                                                  int
+	transcriptTask                                              string
+	language                                                    string
+	tailPaddings                                                int
 }
 
 func New() *Engine {
@@ -291,10 +291,10 @@ func (e *Engine) GetResult(stream *streamHolder) (*RecognitionResult, error) {
 	}
 	result := stream.stream.GetResult()
 	return &RecognitionResult{
-		Text:        strings.ToLower(result.Text),
-		Tokens:      result.Tokens,
-		Timestamps:  result.Timestamps,
-		Duration:    float32(len(result.Timestamps)) / float32(result.Timestamps[0]),
+		Text:       strings.ToLower(result.Text),
+		Tokens:     result.Tokens,
+		Timestamps: result.Timestamps,
+		Duration:   float32(len(result.Timestamps)) / float32(result.Timestamps[0]),
 	}, nil
 }
 
@@ -314,12 +314,12 @@ var ErrEngineNotInitialized = fmt.Errorf("engine not initialized")
 
 func NewConfig() *Config {
 	return &Config{
-		SampleRate:    DefaultConfig.SampleRate,
-		FeatureDim:    DefaultConfig.FeatureDim,
-		ModelType:     DefaultConfig.ModelType,
-		Provider:      DefaultConfig.Provider,
-		NumThreads:    DefaultConfig.NumThreads,
-		TailPaddings:  DefaultConfig.TailPaddings,
+		SampleRate:   DefaultConfig.SampleRate,
+		FeatureDim:   DefaultConfig.FeatureDim,
+		ModelType:    DefaultConfig.ModelType,
+		Provider:     DefaultConfig.Provider,
+		NumThreads:   DefaultConfig.NumThreads,
+		TailPaddings: DefaultConfig.TailPaddings,
 	}
 }
 
@@ -331,12 +331,12 @@ func SilenceVad(path string) {
 
 var (
 	encoderPath, decoderPath, joinerPath, modelPath, tokensPath string
-	modelType, provider string
-	lmModel *string
-	lmScale float32
-	sampleRate int
-	featureDim int
-	transcriptTask string
-	language string
-	tailPaddings int
+	modelType, provider                                         string
+	lmModel                                                     *string
+	lmScale                                                     float32
+	sampleRate                                                  int
+	featureDim                                                  int
+	transcriptTask                                              string
+	language                                                    string
+	tailPaddings                                                int
 )

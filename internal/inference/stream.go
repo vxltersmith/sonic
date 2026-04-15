@@ -39,20 +39,20 @@ func NewStreamingInference(engine *SherpaEngine, config *StreamingConfig) *Strea
 
 // Chunk represents an audio chunk for streaming inference
 type Chunk struct {
-	Samples    []float32
-	StartTime  time.Time
-	EndTime    time.Time
-	IsFinal    bool // Indicates if this is the final chunk in current utterance
+	Samples   []float32
+	StartTime time.Time
+	EndTime   time.Time
+	IsFinal   bool // Indicates if this is the final chunk in current utterance
 }
 
 // StreamingResult represents the result of streaming inference for a chunk
 type StreamingResult struct {
-	Text           string
-	Tokens         []string
-	Timestamps     []float64
-	ChunkIndex     int
-	SampleCount    int
-	IsFinal        bool
+	Text        string
+	Tokens      []string
+	Timestamps  []float64
+	ChunkIndex  int
+	SampleCount int
+	IsFinal     bool
 }
 
 // ProcessChunk processes a single audio chunk for streaming inference
